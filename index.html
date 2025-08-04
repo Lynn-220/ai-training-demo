@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中国朝代变迁历史</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .timeline-item {
+            transition: all 0.3s ease;
+        }
+        .timeline-item:hover {
+            transform: scale(1.05);
+        }
+        .dynasty-card {
+            transition: all 0.5s ease;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        .dynasty-card.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .timeline-line {
+            background: linear-gradient(to bottom, #fbbf24, #dc2626, #7c3aed, #059669);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-amber-50 to-red-50 min-h-screen">
+    <!-- 头部 -->
+    <header class="bg-gradient-to-r from-yellow-600 to-red-600 text-white shadow-lg">
+        <div class="container mx-auto px-4 py-6">
+            <h1 class="text-4xl font-bold text-center">中华五千年朝代变迁史</h1>
+            <p class="text-center mt-2 text-yellow-100">点击朝代了解详细历史</p>
+        </div>
+    </header>
+
+    <div class="container mx-auto px-4 py-8">
+        <div class="grid lg:grid-cols-3 gap-8">
+            <!-- 时间轴 -->
+            <div class="lg:col-span-2">
+                <h2 class="text-2xl font-bold mb-6 text-gray-800">历史时间轴</h2>
+                <div class="relative">
+                    <!-- 垂直线 -->
+                    <div class="absolute left-8 top-0 w-1 h-full timeline-line rounded"></div>
+                    
+                    <!-- 朝代节点 -->
+                    <div class="space-y-6" id="timeline">
+                        <!-- 夏朝 -->
+                        <div class="timeline-item flex items-center cursor-pointer" onclick="showDynasty('xia')">
+                            <div class="w-16 h-16 bg-yellow-500 rounded-full flex items-center justify-center text-white font-bold z-10 shadow-lg">
+                                夏
+                            </div>
+                            <div class="ml-6 bg-white p-4 rounded-lg shadow-md hover:shadow-lg">
+                                <h3 class="font-bold text-lg">夏朝</h3>
+                                <p class="text-gray-600">约前2070年—约前1600年</p>
+                                <p class="text-sm text-gray-500">中国历史上第一个世袭制朝代</p>
+                            </div>
+                        </div>
+
+                        <!-- 商朝 -->
+                        <div class="timeline-item flex items-center cursor-pointer" onclick="showDynasty('shang')">
+                            <div class="w-16 h-16 bg-orange-500 rounded-full flex items-center justify-center text-white font-bold z-10 shadow-lg">
+                                商
+                            </div>
+                            <div class="ml-6 bg-white p-4 rounded-lg shadow-md hover:shadow-lg">
+                                <h3 class="font-bold text-lg">商朝</h3>
+                                <p class="text-gray-600">约前1600年—约前1046年</p>
+                                <p class="text-sm text-gray-500">青铜文明的鼎盛时期</p>
+                            </div>
+                        </div>
+
+                        <!-- 周朝 -->
+                        <div class="timeline-item flex items-center cursor-pointer" onclick="showDynasty('zhou')">
+                            <div class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold z-10 shadow-lg">
+                                周
+                            </div>
+                            <div class="ml-6 bg-white p-4 rounded-lg shadow-md hover:shadow-lg">
+                                <h3 class="font-bold text-lg">周朝</h3>
+                                <p class="text-gray-600">约前1046年—前256年</p>
+                                <p class="text-sm text-gray-500">中国历史上最长的朝代</p>
+                            </div>
+                        </div>
+
+                        <!-- 秦朝 -->
+                        <div class="timeline-item flex items-center cursor-pointer" onclick="showDynasty('qin')">
+                            <div class="w-16 h-16 bg-gray-800 rounded-full flex items-center justify-center text-white font-bold z-10 shadow-lg">
+                                秦
+                            </div>
+                            <div class="ml-6 bg-white p-4 rounded-lg shadow-md hover:shadow-lg">
+                                <h3 class="font-bold text-lg">秦朝</h3>
+                                <p class="text-gray-600">前221年—前206年</p>
+                                <p class="text-sm text-gray-500">中国历史上第一个统一王朝</p>
+                            </div>
+                        </div>
+
+                        <!-- 汉朝 -->
+                        <div class="timeline-item flex items-center cursor-pointer" onclick="showDynasty('han')">
+                            <div class="w-16 h-16 bg-red-500 rounded-full flex items-center justify-center text-white font-bold z-10 shadow-lg">
+                                汉
+                            </div>
+                            <div class="ml-6 bg-white p-4 rounded-lg shadow-md hover:shadow-lg">
+                                <h3 class="font-bold text-lg">汉朝</h3>
+                                <p class="text-gray-600">前206年—220年</p>
+                                <p class="text-sm text-gray-500">中华民族自称"汉人"的由来</p>
+                            </div>
+                        </div>
+
+                        <!-- 魏晋南北朝 -->
+                        <div class="timeline-item flex items-center cursor-pointer" onclick="showDynasty('wei')">
+                            <div class="w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center text-white font-bold text-xs z-10 shadow-lg">
+                                魏晋
+                            </div>
+                            <div class="ml-6 bg-white p-4 rounded-lg shadow-md hover:shadow-lg">
+                                <h3 class="font-bold text-lg">魏晋南北朝</h3>
+                                <p class="text-gray-600">220年—589年</p>
+                                <p class="text-sm text-gray-500">分裂割据的动荡时期</p>
+                            </div>
+                        </div>
+
+                        <!-- 隋朝 -->
+                        <div class="timeline-item flex items-center cursor-pointer" onclick="showDynasty('sui')">
+                            <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center text-white font-bold z-10 shadow-lg">
+                                隋
+                            </div>
+                            <div class="ml-6 bg-white p-4 rounded-lg shadow-md hover:shadow-lg">
+                                <h3 class="font-bold text-lg">隋朝</h3>
+                                <p class="text-gray-600">581年—618年</p>
+                                <p class="text-sm text-gray-500">结束分裂，开创盛世</p>
+                            </div>
+                        </div>
+
+                        <!-- 唐朝 -->
+                        <div class="timeline-item flex items-center cursor-pointer" onclick="showDynasty('tang')">
+                            <div class="w-16 h-16 bg-yellow-600 rounded-full flex items-center justify-center text-white font-bold z-10 shadow-lg">
+                                唐
+                            </div>
+                            <div class="ml-6 bg-white p-4 rounded-lg shadow-md hover:shadow-lg">
+                                <h3 class="font-bold text-lg">唐朝</h3>
+                                <p class="text-gray-600">618年—907年</p>
+                                <p class="text-sm text-gray-500">中华文明的黄金时代</p>
+                            </div>
+                        </div>
+
+                        <!-- 宋朝 -->
+                        <div class="timeline-item flex items-center cursor-pointer" onclick="showDynasty('song')">
+                            <div class="w-16 h-16 bg-indigo-500 rounded-full flex items-center justify-center text-white font-bold z-10 shadow-lg">
+                                宋
+                            </div>
+                            <div class="ml-6 bg-white p-4 rounded-lg shadow-md hover:shadow-lg">
+                                <h3 class="font-bold text-lg">宋朝</h3>
+                                <p class="text-gray-600">960年—1279年</p>
+                                <p class="text-sm text-gray-500">经济文化的繁荣时期</p>
+                            </div>
+                        </div>
+
+                        <!-- 元朝 -->
+                        <div class="timeline-item flex items-center cursor-pointer" onclick="showDynasty('yuan')">
+                            <div class="w-16 h-16 bg-teal-500 rounded-full flex items-center justify-center text-white font-bold z-10 shadow-lg">
+                                元
+                            </div>
+                            <div class="ml-6 bg-white p-4 rounded-lg shadow-md hover:shadow-lg">
+                                <h3 class="font-bold text-lg">元朝</h3>
+                                <p class="text-gray-600">1271年—1368年</p>
+                                <p class="text-sm text-gray-500">蒙古族建立的统一王朝</p>
+                            </div>
+                        </div>
+
+                        <!-- 明朝 -->
+                        <div class="timeline-item flex items-center cursor-pointer" onclick="showDynasty('ming')">
+                            <div class="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center text-white font-bold z-10 shadow-lg">
+                                明
+                            </div>
+                            <div class="ml-6 bg-white p-4 rounded-lg shadow-md hover:shadow-lg">
+                                <h3 class="font-bold text-lg">明朝</h3>
+                                <p class="text-gray-600">1368年—1644年</p>
+                                <p class="text-sm text-gray-5000">汉族复辟的辉煌王朝</p>
+                            </div>
+                        </div>
+
+                        <!-- 清朝 -->
+                        <div class="timeline-item flex items-center cursor-pointer" onclick="showDynasty('qing')">
+                            <div class="w-16 h-16 bg-blue-800 rounded-full flex items-center justify-center text-white font-bold z-10 shadow-lg">
+                                清
+                            </div>
+                            <div class="ml-6 bg-white p-4 rounded-lg shadow-md hover:shadow-lg">
+                                <h3 class="font-bold text-lg">清朝</h3>
+                                <p class="text-gray-600">1636年—1912年</p>
+                                <p class="text-sm text-gray-500">中国历史上最后一个封建王朝</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 详细信息展示区域 -->
+            <div class="lg:col-span-1">
+                <div class="sticky top-8">
+                    <h2 class="text-2xl font-bold mb-6 text-gray-800">朝代详情</h2>
+                    <div id="dynasty-detail" class="bg-white rounded-lg shadow-lg p-6">
+                        <div class="text-center text-gray-500">
+                            <div class="text-6xl mb-4">🏛️</div>
+                            <p>点击左侧时间轴上的朝代</p>
+                            <p>查看详细历史信息</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 朝代详细信息数据
+        const dynastyData = {
+            xia: {
+                name: "夏朝",
+                period: "约前2070年—约前1600年",
+                founder: "禹",
+                capital: "安邑",
+                color: "bg-yellow-500",
+                description: "夏朝是中国史书中记载的第一个世袭制朝代。一般认为夏朝共传十四代，十七后（夏朝统治者在位时称\"后\"），延续约471年。",
+                achievements: [
+                    "建立了中国历史上第一个世袭制王朝",
+                    "确立了\"家天下\"的政治制度",
+                    "发展了青铜器制作技术",
+                    "建立了较为完整的历法系统"
+                ],
+                famousRulers: ["禹", "启", "太康", "桀"]
+            },
+            shang: {
+                name: "商朝",
+                period: "约前1600年—约前1046年",
+                founder: "汤",
+                capital: "亳、殷",
+                color: "bg-orange-500",
+                description: "商朝是中国历史上的第二个朝代，是中国第一个有直接的同时期的文字记载的王朝。商朝经历了三个大的阶段。",
+                achievements: [
+                    "发明了成熟的汉字系统——甲骨文",
+                    "青铜器制作达到高峰",
+                    "建立了完整的祭祀制度",
+                    "发展了天文历法和医学"
+                ],
+                famousRulers: ["汤", "盘庚", "武丁", "纣王"]
+            },
+            zhou: {
+                name: "周朝",
+                period: "约前1046年—前256年",
+                founder: "周武王",
+                capital: "镐京、洛邑",
+                color: "bg-blue-500",
+                description: "周朝是中国历史上延续时间最长的朝代，分为西周和东周两个时期。东周又分为春秋时期和战国时期。",
+                achievements: [
+                    "建立了分封制和宗法制",
+                    "提出了\"天命\"和\"德治\"思想",
+                    "发展了礼乐文化",
+                    "春秋战国时期百家争鸣"
+                ],
+                famousRulers: ["周武王", "周成王", "周穆王", "周幽王"]
+            },
+            qin: {
+                name: "秦朝",
+                period: "前221年—前206年",
+                founder: "秦始皇",
+                capital: "咸阳",
+                color: "bg-gray-800",
+                description: "秦朝是中国历史上第一个大一统的中央集权制国家，虽然国祚较短，但影响深远。",
+                achievements: [
+                    "统一六国，建立了中央集权制",
+                    "统一文字、货币、度量衡",
+                    "修建万里长城",
+                    "建立郡县制行政体系"
+                ],
+                famousRulers: ["秦始皇", "秦二世"]
+            },
+            han: {
+                name: "汉朝",
+                period: "前206年—220年",
+                founder: "刘邦",
+                capital: "长安、洛阳",
+                color: "bg-red-500",
+                description: "汉朝分为西汉和东汉，是中国发展史上的第一个黄金时期，汉族的族名来源于此。",
+                achievements: [
+                    "开辟了丝绸之路",
+                    "确立了儒家思想的正统地位",
+                    "发明了造纸术",
+                    "建立了完整的官僚制度"
+                ],
+                famousRulers: ["刘邦", "汉武帝", "汉光武帝", "汉明帝"]
+            },
+            wei: {
+                name: "魏晋南北朝",
+                period: "220年—589年",
+                founder: "曹丕等",
+                capital: "洛阳、建康等",
+                color: "bg-purple-500",
+                description: "这是中国历史上的一个分裂时期，包括三国、西晋、东晋、五胡十六国、南北朝等。",
+                achievements: [
+                    "文学艺术空前繁荣",
+                    "佛教在中国广泛传播",
+                    "科技发明层出不穷",
+                    "民族融合加速进行"
+                ],
+                famousRulers: ["曹操", "司马炎", "刘裕", "拓跋宏"]
+            },
+            sui: {
+                name: "隋朝",
+                period: "581年—618年",
+                founder: "杨坚",
+                capital: "大兴城",
+                color: "bg-green-500",
+                description: "隋朝虽然国祚较短，但在中国历史上具有重要地位，结束了长期的分裂局面。",
+                achievements: [
+                    "重新统一了中国",
+                    "开凿了大运河",
+                    "创立了科举制度",
+                    "重建了中央集权体制"
+                ],
+                famousRulers: ["杨坚", "杨广"]
+            },
+            tang: {
+                name: "唐朝",
+                period: "618年—907年",
+                founder: "李渊",
+                capital: "长安",
+                color: "bg-yellow-600",
+                description: "唐朝是中国古代最强盛的朝代之一，在文化、政治、经济、外交等方面都达到了很高的成就。",
+                achievements: [
+                    "开创了贞观之治、开元盛世",
+                    "诗歌达到了中国古典文学的巅峰",
+                    "对外开放，万国来朝",
+                    "丝绸之路空前繁荣"
+                ],
+                famousRulers: ["李世民", "武则天", "李隆基", "李白杜甫"]
+            },
+            song: {
+                name: "宋朝",
+                period: "960年—1279年",
+                founder: "赵匡胤",
+                capital: "开封、临安",
+                color: "bg-indigo-500",
+                description: "宋朝分为北宋和南宋，虽然军事较弱，但在经济、文化、科技方面取得了辉煌成就。",
+                achievements: [
+                    "发明了活字印刷术",
+                    "指南针和火药广泛应用",
+                    "理学思想体系形成",
+                    "商品经济高度发达"
+                ],
+                famousRulers: ["赵匡胤", "宋太宗", "宋仁宗", "宋高宗"]
+            },
+            yuan: {
+                name: "元朝",
+                period: "1271年—1368年",
+                founder: "忽必烈",
+                capital: "大都",
+                color: "bg-teal-500",
+                description: "元朝是由蒙古族建立的统一王朝，是中国历史上第一个由少数民族建立的大一统王朝。",
+                achievements: [
+                    "建立了空前辽阔的疆域",
+                    "促进了中西文化交流",
+                    "发展了戏曲艺术",
+                    "推广了纸币的使用"
+                ],
+                famousRulers: ["忽必烈", "元武宗", "元仁宗"]
+            },
+            ming: {
+                name: "明朝",
+                period: "1368年—1644年",
+                founder: "朱元璋",
+                capital: "南京、北京",
+                color: "bg-red-600",
+                description: "明朝是中国历史上最后一个由汉族建立的大一统王朝，共传十六帝，享国276年。",
+                achievements: [
+                    "郑和七下西洋",
+                    "修建了现存的万里长城",
+                    "《永乐大典》编纂完成",
+                    "资本主义萌芽出现"
+                ],
+                famousRulers: ["朱元璋", "朱棣", "朱由检"]
+            },
+            qing: {
+                name: "清朝",
+                period: "1636年—1912年",
+                founder: "皇太极",
+                capital: "北京",
+                color: "bg-blue-800",
+                description: "清朝是中国历史上最后一个封建王朝，由满族建立。清朝统治期间，中国的疆域达到了最大。",
+                achievements: [
+                    "确立了现代中国的基本疆域",
+                    "康乾盛世的繁荣局面",
+                    "《四库全书》的编纂",
+                    "人口突破性增长"
+                ],
+                famousRulers: ["康熙", "雍正", "乾隆", "慈禧太后"]
+            }
+        };
+
+        function showDynasty(dynastyKey) {
+            const dynasty = dynastyData[dynastyKey];
+            if (!dynasty) return;
+
+            const detailDiv = document.getElementById('dynasty-detail');
+            
+            detailDiv.innerHTML = `
+                <div class="dynasty-card">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 ${dynasty.color} rounded-full flex items-center justify-center text-white font-bold mr-4">
+                            ${dynasty.name.charAt(0)}
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-800">${dynasty.name}</h3>
+                            <p class="text-gray-600">${dynasty.period}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <h4 class="font-semibold text-gray-700 mb-2">建立者</h4>
+                            <p class="text-gray-600">${dynasty.founder}</p>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-semibold text-gray-700 mb-2">都城</h4>
+                            <p class="text-gray-600">${dynasty.capital}</p>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-semibold text-gray-700 mb-2">朝代简介</h4>
+                            <p class="text-gray-600 text-sm leading-relaxed">${dynasty.description}</p>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-semibold text-gray-700 mb-2">主要成就</h4>
+                            <ul class="space-y-1">
+                                ${dynasty.achievements.map(achievement => 
+                                    `<li class="text-sm text-gray-600 flex items-start">
+                                        <span class="text-green-500 mr-2">✓</span>
+                                        ${achievement}
+                                    </li>`
+                                ).join('')}
+                            </ul>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-semibold text-gray-700 mb-2">著名君主</h4>
+                            <div class="flex flex-wrap gap-2">
+                                ${dynasty.famousRulers.map(ruler => 
+                                    `<span class="bg-gray-100 text-gray-700 px-2 py-1 rounded text-sm">${ruler}</span>`
+                                ).join('')}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // 添加动画效果
+            setTimeout(() => {
+                detailDiv.querySelector('.dynasty-card').classList.add('active');
+            }, 100);
+        }
+
+        // 页面加载完成后默认显示第一个朝代
+        document.addEventListener('DOMContentLoaded', function() {
+            showDynasty('xia');
+        });
+    </script>
+</body>
+</html>
